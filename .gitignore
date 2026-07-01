@@ -1,0 +1,19 @@
+# Environment variables (never commit!)
+.env
+
+# Compiled Volt templates
+storage/cache/volt/
+
+# Composer
+vendor/
+composer.lock
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

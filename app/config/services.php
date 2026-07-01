@@ -1,9 +1,18 @@
 <?php
+/**
+ * Services - Like Laravel ServiceProviders
+ * Phalcon uses a DI Container for managing dependencies
+ */
+
 use Phalcon\Db\Adapter\Pdo\Mysql as DbAdapter;
 use Phalcon\Mvc\View;
 use Phalcon\Mvc\Url as UrlResolver;
 use Phalcon\Mvc\View\Engine\Volt as VoltEngine;
 
+/**
+ * Database connection
+ * Config values now come from .env via config.php
+ */
 $di->set('db', function () use ($config) {
     return new DbAdapter([
         'host'     => $config->database->host,
@@ -14,6 +23,9 @@ $di->set('db', function () use ($config) {
     ]);
 });
 
+/**
+ * Volt template engine (like Blade)
+ */
 $di->set('voltService', function ($view) use ($config) {
     $volt = new VoltEngine($view, $this);
     $volt->setOptions([
@@ -23,6 +35,9 @@ $di->set('voltService', function ($view) use ($config) {
     return $volt;
 });
 
+/**
+ * View configuration
+ */
 $di->set('view', function () use ($config) {
     $view = new View();
     $view->setViewsDir($config->application->viewsDir);
@@ -32,16 +47,25 @@ $di->set('view', function () use ($config) {
     return $view;
 });
 
+/**
+ * URL resolver
+ */
 $di->set('url', function () use ($config) {
     $url = new UrlResolver();
     $url->setBaseUri($config->application->baseUri);
     return $url;
 });
 
+/**
+ * Flash messages (like Laravel's session flash)
+ */
 $di->set('flash', function () {
     return new \Phalcon\Flash\Session();
 });
 
+/**
+ * Session
+ */
 $di->set('session', function () {
     $session = new \Phalcon\Session\Manager();
     $session->start();
